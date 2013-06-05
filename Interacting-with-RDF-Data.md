@@ -1,0 +1,58 @@
+## The Databroker
+`sc.data.Databroker` is the center of any interaction with RDF data made using Javascript. The databroker owns an instance of an `sc.data.Quadstore`, which indexes all of the quads (triples with a context, i.e., named graph) and has methods for fast queries using wildcards. While you could interact with the QuadStore directly to do querying, the Databroker provides easier methods of interacting with data through the `getResource()` method. It also abstracts away querying servers for more data by returning deferred resource objects, and maintains indexed stores of modifications to RDF data made since the last sync with a server.
+
+## Resources
+Although RDF is defined in triples (and quads when named graphs are used), this isn't always the most useful way to think about the data when processing its semantics. The `sc.data.Resource` class used by the Databroker lets you think in terms of how these triples describe given resources (identified by their uris). As an added benefit, they also understand the semantics of the owl:sameAs predicate.
+
+### The basics
+When you call `databroker.getResource(uri)`, where databroker is an instance of `sc.data.Databroker` and `uri` is the uri of some resource you want to work with, the databroker returns an instance of an `sc.data.Resource` object. The only real data stored in this object is its uri, and a reference back to the original databroker. When you ask the resource object for data, it always refers back to the databroker, meaning that it always stays up to date.
+
+Let's use a text document as an example.
+```ttl
+<http://example.org/TextA>
+    dc:title "Text A";
+    rdf:type [
+        dctypes:Text,
+        cnt:ContentAsText
+    ];
+    cnt:chars "Lorem ipsum dolor...".
+```
+To access this data in javascript, you can use a Resource object like this:
+```javascript
+var resource = databroker.getResource('http://example.org/TextA');
+
+var title = resource.getOneProperty('dc:title'); // Returns "Text A"
+var types = resource.getProperties('rdf:type'); // Returns a list of the types with fully qualified uris (rather than prefixes)
+
+resource.hasType('dctypes:Text'); // Returns true
+resource.hasType('dctypes:Image'); // Returns false
+```
+
+Since all data stored in quads uses strings formatted like Turtle syntax (e.g., uris are wrapped with <>, literals are wrapped with "" and optionally followed by \<XMLDatatype\>), Resource objects try to return data in the way you'd reasonably expect to use it. For example, if you're requesting a property that is a uri, the Resource will return it without the wrapping <>. Likewise, if you're requesting a property that is a literal, the Resource will return it without the wrapping "" or datatype information. If you need this information, you should use the _unescaped properties_ methods - `getOneUnescapedProperty()` and `getUnescapedProperties()`. In practice, it's much easier to let the Resource strip away the formatting information for you (provided you're working with a well defined data model).
+
+### Traversing the graph
+Of course, the real power of RDF is in its ability to connect resources.
+TODO
+
+
+### Modifying resources
+TODO
+
+### Deferred Resources
+What if you need to ask for more data from somewhere else on the web? The Databroker provides a way of abstracting away the need to search for ore:isDescribedBy triples and generate AJAX requests. You can simply request a deferred resource, which uses the jQuery standard deferred interface. You can then bind handlers to the progress and done events of the deferred resource, and work with the downloaded data asynchronously.
+
+Example:
+```javascript
+var deferred = databroker.getDeferredResource(uri);
+deferred.progress(function(resource) {
+    // This gets called every time a file is loaded
+    // Check if the properties you need are now part of the resource, and if they are, do something with them
+});
+deferred.done(function(resource) {
+    // Data should be loaded by now
+    // Do something with the data here
+});
+deferred.fail(function(resource) {
+    // The resource had ore:isDescribedBy triples, but none of the files could be loaded
+});
+```
