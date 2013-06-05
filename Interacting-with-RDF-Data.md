@@ -30,9 +30,32 @@ resource.hasType('dctypes:Image'); // Returns false
 
 Since all data stored in quads uses strings formatted like Turtle syntax (e.g., uris are wrapped with <>, literals are wrapped with "" and optionally followed by \<XMLDatatype\>), Resource objects try to return data in the way you'd reasonably expect to use it. For example, if you're requesting a property that is a uri, the Resource will return it without the wrapping <>. Likewise, if you're requesting a property that is a literal, the Resource will return it without the wrapping "" or datatype information. If you need this information, you should use the _unescaped properties_ methods - `getOneUnescapedProperty()` and `getUnescapedProperties()`. In practice, it's much easier to let the Resource strip away the formatting information for you (provided you're working with a well defined data model).
 
+You'll also notice that you can refer to properties using Turtle and XML like namespace syntax in a raw string. These strings are automatically expanded to a full uri using the prefixes defined in the Databroker's namespaces object. You could also use a fully qualified uri wrapped with <> instead.
+
 ### Traversing the graph
 Of course, the real power of RDF is in its ability to connect resources.
-TODO
+
+Let's add to the RDF data from the previous example:
+```turtle
+<http://example.org/AnnoA>
+    rdf:type oa:Annotation;
+    oa:hasBody <http://example.org/TextA>;
+    oa:hasTarget <http://example.org/TextB>.
+```
+Now there is an annotation which has our original text as a body. We can discover these relations using Resource objects.
+
+```javascript
+var anno = databroker.getResource('http://example.org/AnnoA');
+
+// You can get the uri of the body like this
+var bodyUri = anno.getOneProperty('oa:hasBody');
+// but you can also get the body as a resource directly
+var body = anno.getOneResourceByProperty('oa:hasBody');
+
+// Likewise, you can walk back up the chain.
+// This finds resources which reference body by the oa:hasBody predicate
+var bodyAnnos = body.getReferencingResources('oa:hasBody'); // Returns a list containing our original anno
+```
 
 
 ### Modifying resources
