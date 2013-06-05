@@ -2,7 +2,7 @@
 `sc.data.Databroker` is the center of any interaction with RDF data made using Javascript. The databroker owns an instance of an `sc.data.Quadstore`, which indexes all of the quads (triples with a context, i.e., named graph) and has methods for fast queries using wildcards. While you could interact with the QuadStore directly to do querying, the Databroker provides easier methods of interacting with data through the `getResource()` method. It also abstracts away querying servers for more data by returning deferred resource objects, and maintains indexed stores of modifications to RDF data made since the last sync with a server.
 
 ## Resources
-Although RDF is defined in triples (and quads when named graphs are used), this isn't always the most useful way to think about the data when processing its semantics. The `sc.data.Resource` class used by the Databroker lets you think in terms of how these triples describe given resources (identified by their uris). As an added benefit, they also understand the semantics of the owl:sameAs predicate.
+Although RDF is defined in triples (and quads when named graphs are used), this isn't always the most useful way to think about the data when processing its semantics. The `sc.data.Resource` class used by the Databroker lets you think in terms of how these triples describe given resources (identified by their uris), much like the nested structure of XML and Turtle representations of RDF. As an added benefit, they also understand the semantics of the owl:sameAs predicate.
 
 ### The basics
 When you call `databroker.getResource(uri)`, where databroker is an instance of `sc.data.Databroker` and `uri` is the uri of some resource you want to work with, the databroker returns an instance of an `sc.data.Resource` object. The only real data stored in this object is its uri, and a reference back to the original databroker. When you ask the resource object for data, it always refers back to the databroker, meaning that it always stays up to date.
@@ -57,8 +57,11 @@ var body = anno.getOneResourceByProperty('oa:hasBody');
 var bodyAnnos = body.getReferencingResources('oa:hasBody'); // Returns a list containing our original anno
 ```
 
-
 ### Modifying resources
+Thanks to their tight link with the Databroker, Resource objects also allow you to modify resources while keeping track of the necessary changes to send to a back-end server.
+
+It's important to note that unlike the getter methods of Resources, _the add, delete, and set methods require you to be explicit about datatypes_. This means that you need to wrap uris in angle brackets, and literals in quotes (don't forget to escape inline quotes); however, prefix namespace notation is still supported, and `sc.data.Resource` objects provided as values will automatically be converted into angle bracket wrapped uris. Utility functions for this sort of wrapping exist in `sc.util.Namespaces`.
+
 TODO
 
 ### Deferred Resources
