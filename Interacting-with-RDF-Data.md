@@ -92,3 +92,5 @@ deferred.fail(function(resource) {
     // The resource had ore:isDescribedBy triples, but none of the files could be loaded
 });
 ```
+
+If you already have a Resource object, but would still like to query the web for updates, you can call the `getDeferred()` method of the resource as a shortcut to return a deferred resource with the same uri. Because Resource objects always get their data from the Databroker at the time of the request, it doesn't matter whether you use your original Resource object or the one passed as a parameter to your callback functions, as long as the query is performed after the Databroker has received the new data from the web.
