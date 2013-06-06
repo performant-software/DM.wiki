@@ -79,6 +79,10 @@ var deferred = databroker.getDeferredResource(uri);
 deferred.progress(function(resource) {
     // This gets called every time a file is loaded
     // Check if the properties you need are now part of the resource, and if they are, do something with them
+    
+    if (resource.getOneProperty('dc:title') != null) {
+        console.log('title', resource.getOneProperty('dc:title'));
+    }
 });
 deferred.done(function(resource) {
     // Data should be loaded by now
