@@ -71,7 +71,7 @@ RDF allows for a resource to have many possible values for one property, like mu
 You can also delete properties using Resource objects. To delete a given predicate object pair for a resource, call the `deleteProperty(predicate, object)` method. To delete all values for a given property, simply omit the `object` parameter to have `deleteProperty(predicate)`. You can also delete all properties of a given resource by calling `deleteAllProperties()` on that resource, effectively deleting all triples with that resource as their subject. All of these deleted triples are also stored in the Databroker, meaning that they can also be synchronized with a server.
 
 ### Deferred Resources
-What if you need to ask for more data from somewhere else on the web? The Databroker provides a way of abstracting away the need to search for ore:isDescribedBy triples and generate AJAX requests. You can simply request a deferred resource, which uses the jQuery standard deferred interface. You can then bind handlers to the progress and done events of the deferred resource, and work with the downloaded data asynchronously.
+What if you need to ask for more data from somewhere else on the web? The Databroker provides a way of abstracting away the need to search for ore:isDescribedBy triples and generate AJAX requests. You can simply request a deferred resource, which uses the [jQuery Deferred interface](http://api.jquery.com/category/deferred-object/). You can then bind handlers to the progress and done events of the deferred resource, and work with the downloaded data asynchronously.
 
 Example:
 ```javascript
