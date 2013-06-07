@@ -12,12 +12,12 @@ When you call `databroker.getResource(uri)`, where databroker is an instance of 
 Let's use a text document as an example.
 ```ttl
 <http://example.org/TextA>
-    dc:title "Text A";
+    dc:title "Text A" ;
     rdf:type [
-        dctypes:Text,
+        dctypes:Text ;
         cnt:ContentAsText
-    ];
-    cnt:chars "Lorem ipsum dolor...".
+    ] ;
+    cnt:chars "Lorem ipsum dolor..." .
 ```
 To access this data in javascript, you can use a Resource object like this:
 ```javascript
@@ -28,6 +28,8 @@ var types = resource.getProperties('rdf:type'); // Returns a list of the types w
 
 resource.hasType('dctypes:Text'); // Returns true
 resource.hasType('dctypes:Image'); // Returns false
+
+resource.toString(); // Returns a Turtle representation of the resource like the above
 ```
 
 Since all data stored in quads uses strings formatted like Turtle syntax (e.g., uris are wrapped with <>, literals are wrapped with "" and optionally followed by \<XMLDatatype\>), Resource objects try to return data in the way you'd reasonably expect to use it. For example, if you're requesting a property that is a uri, the Resource will return it without the wrapping <>. Likewise, if you're requesting a property that is a literal, the Resource will return it without the wrapping "" or datatype information. If you need this information, you should use the _unescaped properties_ methods - `getOneUnescapedProperty()` and `getUnescapedProperties()`. In practice, it's much easier to let the Resource strip away the formatting information for you (provided you're working with a well defined data model).
@@ -40,9 +42,9 @@ Of course, the real power of RDF is in its ability to connect resources.
 Let's add to the RDF data from the previous example:
 ```turtle
 <http://example.org/AnnoA>
-    rdf:type oa:Annotation;
-    oa:hasBody <http://example.org/TextA>;
-    oa:hasTarget <http://example.org/TextB>.
+    rdf:type oa:Annotation ;
+    oa:hasBody <http://example.org/TextA> ;
+    oa:hasTarget <http://example.org/TextB> .
 ```
 Now there is an annotation which has our original text as a body. We can discover these relations using Resource objects.
 
