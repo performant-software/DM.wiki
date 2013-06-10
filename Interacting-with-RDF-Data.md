@@ -61,17 +61,6 @@ var body = anno.getOneResourceByProperty('oa:hasBody');
 var bodyAnnos = body.getReferencingResources('oa:hasBody'); // Returns a list containing our original anno
 ```
 
-### Modifying resources
-Thanks to their tight link with the Databroker, Resource objects also allow you to modify resources while keeping track of the necessary changes to send to a back-end server.
-
-It's important to note that unlike the getter methods of Resources, _the add, delete, and set methods require you to be explicit about datatypes_. This means that you need to wrap uris in angle brackets, and literals in quotes (don't forget to escape inline quotes); however, prefix namespace notation is still supported, and `sc.data.Resource` objects provided as values will automatically be converted into angle bracket wrapped uris. Utility functions for this sort of wrapping exist in `sc.util.Namespaces`.
-
-You can add triples about a resource by calling the `addProperty(predicate, object)` on a Resource object. This adds the new triple to the Databroker's main QuadStore, and it also adds it to a store of new triples for the purpose of synchronizing the data with a server.
-
-RDF allows for a resource to have many possible values for one property, like multiple values for rdf:type. However, many data models specify that certain properties only have one value. In a case like this, you can use the `setProperty(predicate, object)` method. This will delete any and all values for that given property, and then add only the one specified.
-
-You can also delete properties using Resource objects. To delete a given predicate object pair for a resource, call the `deleteProperty(predicate, object)` method. To delete all values for a given property, simply omit the `object` parameter to have `deleteProperty(predicate)`. You can also delete all properties of a given resource by calling `deleteAllProperties()` on that resource, effectively deleting all triples with that resource as their subject. All of these deleted triples are also stored in the Databroker, meaning that they can also be synchronized with a server.
-
 ### Deferred Resources
 What if you need to ask for more data from somewhere else on the web? The Databroker provides a way of abstracting away the need to search for ore:isDescribedBy triples and generate AJAX requests. You can simply request a deferred resource, which uses the [jQuery Deferred interface](http://api.jquery.com/category/deferred-object/). You can then bind handlers to the progress and done events of the deferred resource, and work with the downloaded data asynchronously.
 
@@ -96,3 +85,17 @@ deferred.fail(function(resource) {
 ```
 
 If you already have a Resource object, but would still like to query the web for updates, you can call the `getDeferred()` method of the resource as a shortcut to return a deferred resource with the same uri. Because Resource objects always get their data from the Databroker at the time of the request, it doesn't matter whether you use your original Resource object or the one passed as a parameter to your callback functions, as long as the query is performed after the Databroker has received the new data from the web.
+
+### Creating New Resources
+TODO
+
+### Modifying resources
+Thanks to their tight link with the Databroker, Resource objects also allow you to modify resources while keeping track of the necessary changes to send to a back-end server.
+
+It's important to note that unlike the getter methods of Resources, _the add, delete, and set methods require you to be explicit about datatypes_. This means that you need to wrap uris in angle brackets, and literals in quotes (don't forget to escape inline quotes); however, prefix namespace notation is still supported, and `sc.data.Resource` objects provided as values will automatically be converted into angle bracket wrapped uris. Utility functions for this sort of wrapping exist in `sc.util.Namespaces`.
+
+You can add triples about a resource by calling the `addProperty(predicate, object)` on a Resource object. This adds the new triple to the Databroker's main QuadStore, and it also adds it to a store of new triples for the purpose of synchronizing the data with a server.
+
+RDF allows for a resource to have many possible values for one property, like multiple values for rdf:type. However, many data models specify that certain properties only have one value. In a case like this, you can use the `setProperty(predicate, object)` method. This will delete any and all values for that given property, and then add only the one specified.
+
+You can also delete properties using Resource objects. To delete a given predicate object pair for a resource, call the `deleteProperty(predicate, object)` method. To delete all values for a given property, simply omit the `object` parameter to have `deleteProperty(predicate)`. You can also delete all properties of a given resource by calling `deleteAllProperties()` on that resource, effectively deleting all triples with that resource as their subject. All of these deleted triples are also stored in the Databroker, meaning that they can also be synchronized with a server.
