@@ -13,10 +13,9 @@ Let's use a text document as an example.
 ```ttl
 <http://example.org/TextA>
     dc:title "Text A" ;
-    rdf:type [
-        dctypes:Text ;
-        cnt:ContentAsText
-    ] ;
+    rdf:type
+        dctypes:Text ,
+        cnt:ContentAsText ;
     cnt:chars "Lorem ipsum dolor..." .
 ```
 To access this data in javascript, you can use a Resource object like this:
