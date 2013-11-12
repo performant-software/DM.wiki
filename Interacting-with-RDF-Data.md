@@ -7,7 +7,7 @@ The Databroker is designed to use ore:isDescribedBy triples whenever possible fo
 Although RDF is defined in triples (and quads when named graphs are used), this isn't always the most useful way to think about the data when processing its semantics. The `sc.data.Resource` class used by the Databroker lets you think in terms of how these triples describe given resources (identified by their uris), much like the nested structure of XML and Turtle representations of RDF. As an added benefit, they also understand the semantics of the owl:sameAs predicate.
 
 ### The basics
-When you call `databroker.getResource(uri)`, where databroker is an instance of `sc.data.Databroker` and `uri` is the uri of some resource you want to work with, the databroker returns an instance of an `sc.data.Resource` object. The only real data stored in this object is its uri, and a reference back to the original databroker. When you ask the resource object for data, it always refers back to the databroker, meaning that it always stays up to date.
+When you call `databroker.getResource(uri)`, where databroker is an instance of `sc.data.Databroker` and `uri` is the uri of some resource you want to work with, the databroker returns an instance of an `sc.data.Resource` object. The only real data stored in this object is its uri, and a reference back to the original data broker, and a reference to a `sc. data.Graph` object with the current context the databroker is using. You can also instantiate a resource by calling its constructor with a reference to a different graph if necessary. When you ask the resource object for data, it always refers back to its graph object, meaning that it always stays up to date.
 
 Let's use a text document as an example.
 ```ttl
