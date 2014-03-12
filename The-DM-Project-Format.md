@@ -27,7 +27,7 @@ In order to specify that a user has a permission over the project, RDF data like
     foaf:mbox <mailto:person@example.com> .
 ```
 
-In order to smoothly import RDF data into a project from the command line or via an HTTP PUT to the project import url, this data about the project and user which owns it should be included.
+In order to smoothly import RDF data into a project from the command line or via an HTTP PUT to the project import url, this data about the project and user which owns it should be included. If you can't input the user information at the time of importing, you can grant ownership of a project to a user using the shell with the `grant_full_project_permissions` management command.
 
 ### More Details
 The following is excerpted from a draft of Tim Andres's undergraduate thesis on DM.
