@@ -1,5 +1,9 @@
 DM stores most of its data on the backend using a real RDF datastore, but there are a few things which are implemented as ORM models using a traditional relational database. Because the specified maximum length for URIs (which identify RDF resources) is 2000 characters, these models use VARCHAR(2000) fields to represent these URIs, and for obvious reasons, many of these fields are indexed. In order for MySQL to support this, you must set innodb_large_prefix to true. See https://dev.mysql.com/doc/refman/5.5/en/innodb-parameters.html#sysvar_innodb_large_prefix.
 
+```SQL
+SET GLOBAL innodb_large_prefix = true;
+```
+
 You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_FORMAT=COMPRESSED. In order to do this, you should run through each migration where a table is created, and then run
 
 ```sql
