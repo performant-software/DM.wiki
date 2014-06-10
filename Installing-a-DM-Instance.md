@@ -19,6 +19,17 @@ Running 4store
 ```
 
 [Configuring Apache Solr for DM](http://django-haystack.readthedocs.org/en/latest/installing_search_engines.html#solr)
+In settings_local.py
+```
+HAYSTACK_CONNECTIONS = {
+    'default': {
+        'ENGINE': 'haystack.backends.solr_backend.SolrEngine',
+        'URL': 'http://127.0.0.1:8983/solr'
+        # ...or for multicore...
+        # 'URL': 'http://127.0.0.1:8983/solr/mysite',
+    },
+}
+```
 
 With this baseline software installed, you can clone the Git repository into whatever location suits you on your server. You'll need to navigate to workspace/static/js/ and run the checkout_closure_library shell script, which clones the Google Closure Javascript library into its proper location. I'd recommend also setting up a virtualenv for DM, which will ensure that you've always got the proper version of Python and its libraries for use with it.
 
