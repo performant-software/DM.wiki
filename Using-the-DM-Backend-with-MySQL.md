@@ -2,6 +2,8 @@ DM stores most of its data on the backend using a real RDF datastore, but there 
 
 ```SQL
 SET GLOBAL innodb_large_prefix = true;
+SET GLOBAL innodb_file_format = barracuda;
+SET GLOBAL innodb_file_per_table = true;
 ```
 
 You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_FORMAT=COMPRESSED. In order to do this, you should run through each migration where a table is created, and then run
