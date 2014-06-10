@@ -15,4 +15,4 @@ At the time of writing, you could run migration 0001 (`./manage.py migrate seman
 ALTER TABLE semantic_store_projectpermission ROW_FORMAT=DYNAMIC;
 ALTER TABLE semantic_store_text ROW_FORMAT=DYNAMIC;
 ```
-followed by a migration up to 0006 to achieve this. Essentially, this has to be done anytime a new table is created, but before the index is added, because there is no way using South or Django to specify the MySQL row format at the time of table creation.
+followed by a migration up to 0006 to achieve this (`./manage.py migrate semantic_store`). Essentially, this has to be done anytime a new table is created, but before the index is added, because there is no way using South or Django to specify the MySQL row format at the time of table creation.
