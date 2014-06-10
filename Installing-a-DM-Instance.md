@@ -5,7 +5,7 @@
 * [4store](http://4store.org) for RDF Storage
 * A python WSGI server of your choice to run the Django instance. We use [Gunicorn](http://gunicorn.org), but it's not required. An advantage of this approach over Apache's mod_wsgi is that you can easily use [virtual environments](http://virtualenv.org).
 * A Web Server, like Apache or NginX. You'll need this to serve static files, as well as to proxy to your Python server.
-* A search engine backend [compatible with Django-Haystack](http://django-haystack.readthedocs.org/en/latest/backend_support.html). We use [Apache Solr 3.5.0](https://lucene.apache.org/solr/).
+* A search engine backend [compatible with Django-Haystack](http://django-haystack.readthedocs.org/en/latest/backend_support.html). We use [Apache Solr 3.5.0](http://archive.apache.org/dist/lucene/solr/3.5.0/).
 
 4store initial setup
 ```
