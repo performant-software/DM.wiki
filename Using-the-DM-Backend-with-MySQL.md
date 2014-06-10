@@ -10,7 +10,7 @@ You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_F
 ALTER TABLE <table_name> ROW_FORMAT=<format>;
 ```
 
-At the time of writing, you could run migration 0001, then run
+At the time of writing, you could run migration 0001 (`./manage.py migrate semantic_store 0001`), then run
 ```sql
 ALTER TABLE semantic_store_projectpermissions ROW_FORMAT=DYNAMIC;
 ALTER TABLE semantic_store_text ROW_FORMAT=DYNAMIC;
