@@ -1,1 +1,1 @@
-Welcome to the dm wiki!
+[Tim's DM Wiki docs](https://github.com/timandres/DM/wiki)
