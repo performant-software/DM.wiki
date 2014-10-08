@@ -1,6 +1,6 @@
 Welcome to the DM Wiki. Some reference documentation below:
 
-* (Importing Project Data)[Importing-Project-Data]
+* [Importing Project Data](Importing-Project-Data)
 * Installing a DM Instance
 * Interacting with RDF Data via DM's Javascript Libraries
 * The DM Project Format
