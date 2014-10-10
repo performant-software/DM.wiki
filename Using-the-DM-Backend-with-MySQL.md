@@ -9,7 +9,7 @@ SET GLOBAL innodb_file_per_table = true;
 You must change the character set of the database from UTF8 to latin1.
 
 ```sql
-ALTER DATABASE dm character set 'latin1';
+ALTER DATABASE dm CHARACTER SET 'latin1';
 ```
 
 You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_FORMAT=COMPRESSED. In order to do this, you should run through each migration where a table is created, and then run
