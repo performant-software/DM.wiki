@@ -19,17 +19,20 @@ ALTER TABLE <table_name> ROW_FORMAT=<format>;
 ```
 
 To do this Sync the DB and run up to migration 0001.
+
 ```bash
 ./manage.py syncdb && ./manage.py migrate semantic_store 0001
 ```
 
 Now that the tables are created, update the their ROW_FORMAT in the database.
+
 ```sql
 ALTER TABLE semantic_store_projectpermission ROW_FORMAT=DYNAMIC;
 ALTER TABLE semantic_store_text ROW_FORMAT=DYNAMIC;
 ```
 
 Then, complete the remaining migrations.
+
 ```
 ./manage.py migrate semantic_store
 ```
