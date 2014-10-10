@@ -18,12 +18,12 @@ You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_F
 ALTER TABLE <table_name> ROW_FORMAT=<format>;
 ```
 
-To do this run migration 0001:
+To do this Sync the DB and run up to migration 0001:
 ```bash
 ./manage.py syncdb && ./manage.py migrate semantic_store 0001
 ```
 
-Then update the 2 relevant tables in the database:
+Now that the tables are created, update the their ROW_FORMAT in the database:
 ```sql
 ALTER TABLE semantic_store_projectpermission ROW_FORMAT=DYNAMIC;
 ALTER TABLE semantic_store_text ROW_FORMAT=DYNAMIC;
