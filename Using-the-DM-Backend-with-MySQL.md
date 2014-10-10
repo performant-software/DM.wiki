@@ -18,15 +18,20 @@ You must also set the offending tables to use either ROW_FORMAT=DYNAMIC or ROW_F
 ALTER TABLE <table_name> ROW_FORMAT=<format>;
 ```
 
-Run migration 0001:
+To do this run migration 0001:
 ```bash
 ./manage.py syncdb && ./manage.py migrate semantic_store 0001
 ```
 
-Then:
+Then update the 2 relevant tables in the database:
 ```sql
 ALTER TABLE semantic_store_projectpermission ROW_FORMAT=DYNAMIC;
 ALTER TABLE semantic_store_text ROW_FORMAT=DYNAMIC;
 ```
 
-followed by a migration up to 0006 to achieve this (`./manage.py migrate semantic_store`). Essentially, this has to be done anytime a new table is created, but before the index is added, because there is no way using South or Django to specify the MySQL row format at the time of table creation.
+The complete the remaining migrations:
+```
+./manage.py migrate semantic_store
+```
+
+It is important to note that this has to be done anytime a new table is created, but before the index is added, because there is no way using South or Django to specify the MySQL row format at the time of table creation.
