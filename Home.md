@@ -1,3 +1,6 @@
+[The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
+[Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
+
 Welcome to the DM Wiki. Some reference documentation below:
 
 * [Importing Project Data](Importing-Project-Data)
