@@ -1,3 +1,7 @@
+### The Software
+* Staging Environment [<dm.performantsoftware.com>](http://dm.performantsoftware.com/)
+* Production Environment [<dm-server.library.upenn.edu>](http://dm-server.library.upenn.edu/)
+
 ### Outside Resources
 
 * [The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
