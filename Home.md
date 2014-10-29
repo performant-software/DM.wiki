@@ -1,5 +1,3 @@
-## Welcome to the DM Wiki.
-
 ### Informational videos staring the current version of DM as well as previous versions
 
 * [The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
