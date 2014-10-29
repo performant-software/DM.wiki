@@ -1,9 +1,10 @@
-### Informational videos staring the current version of DM as well as previous versions
+### Outside Resources
 
 * [The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
 * [Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
+* [Current Project Home Page - Informational page not the app](http://schoenberginstitute.org/dm-tools-for-digital-annotation-and-linking/)
 
-### Reference documentation
+### Reference Documentation Wiki-pages
 
 * [Importing Project Data](Importing-Project-Data)
 * [Installing a DM Instance](Installing-a-DM-Instance)
