@@ -1,7 +1,11 @@
-[The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
-[Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
+# Welcome to the DM Wiki.
 
-Welcome to the DM Wiki. Some reference documentation below:
+## Informational videos staring the current version of DM as well as previous versions
+
+* [The DM Tutorial Video](http://www.youtube.com/watch?v=ZRSQuJGoJ7w)
+* [Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
+
+## Reference documentation
 
 * [Importing Project Data](Importing-Project-Data)
 * [Installing a DM Instance](Installing-a-DM-Instance)
