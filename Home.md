@@ -4,7 +4,7 @@
 * [Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
 * [Current Project Home Page - Informational page not the app](http://schoenberginstitute.org/dm-tools-for-digital-annotation-and-linking/)
 
-### Reference Documentation Wiki-pages
+### Wiki-pages for Reference
 
 * [Importing Project Data](Importing-Project-Data)
 * [Installing a DM Instance](Installing-a-DM-Instance)
