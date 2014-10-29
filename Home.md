@@ -1,6 +1,6 @@
 ### The Software
-* Staging Environment [<dm.performantsoftware.com>](http://dm.performantsoftware.com/)
-* Production Environment [<dm-server.library.upenn.edu>](http://dm-server.library.upenn.edu/)
+* Staging Environment [dm.performantsoftware.com](http://dm.performantsoftware.com/)
+* Production Environment [dm-server.library.upenn.edu](http://dm-server.library.upenn.edu/)
 
 ### Outside Resources
 
