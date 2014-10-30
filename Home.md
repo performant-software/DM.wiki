@@ -10,6 +10,7 @@
 
 ### Wiki-pages for Reference
 
+* [Python libraries and versions in current functional environments](Python-libraries-and-versions-in-current-functional-environments)
 * [Importing Project Data](Importing-Project-Data)
 * [Installing a DM Instance](Installing-a-DM-Instance)
 * [Interacting with RDF Data via DM's Javascript Libraries](Interacting-with-RDF-Data-via-DM's-Javascript-Libraries)
