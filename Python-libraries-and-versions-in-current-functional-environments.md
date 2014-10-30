@@ -1,3 +1,5 @@
+*The versions are important!* _In some cases these are not the most recent versions of the libraries, and with the more recent version DM has errors. We are planning on fixing these errors soon._
+
 * beautifulsoup4 (4.3.2)
 * Django (1.5.4)
 * django-haystack (2.3.1)
