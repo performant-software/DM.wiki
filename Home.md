@@ -18,3 +18,4 @@
 * [The DM RDF Namespace](The-dm-RDF-Namespace)
 * [The Purpose of DM](The-Purpose-of-DM)
 * [Using the DM Backend with MySQL](Using-the-DM-Backend-with-MySQL)
+* [Production Smoke Test](Production-Smoke-Test)
