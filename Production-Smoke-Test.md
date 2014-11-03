@@ -1,6 +1,6 @@
 This smoke test was performed on Production at http://dm-server.library.upenn.edu/workspace/. If the answers to all these questions is "Yes" then the site passes the smoke test. 
 
-Note that right now this test does not include the search feature which is being reworked on staging. 
+Note that this list does not now include the search feature. That is being reworked on staging. 
 
 
 1.	Can I log in? 
