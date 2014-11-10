@@ -4,9 +4,9 @@ Note that this list does not now include the search feature. That is being rewor
 
 # Login and Project Pop-up
 * Can I log in? 
-* Can I click on an existing project name and see a list of documents for that project? 
-* Can I open one or more documents in an existing project?
-* Can I add a new document to an existing project?
+* Can I click on an existing project name and see a list of documents/images for that project? 
+* Can I open one or more documents/images in an existing project?
+* Can I add a new document/image to an existing project?
 * Can I update the title, description and other user permissions on an existing project?
 * Can I add a user to an existing project? 
 * Can I download an existing project? 
