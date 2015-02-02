@@ -8,11 +8,9 @@
 * [Additional DM mini-lessons](http://www.youtube.com/results?search_query=%22digital+mappaemundi%22)
 * [Current Project Home Page - Informational page not the app](http://schoenberginstitute.org/dm-tools-for-digital-annotation-and-linking/)
 
-### New How To's added by Bob this weekend
-* [Using rdf_crawler.py](Using-rdf_crawler.py)
-
 ### Wiki-pages for Reference
 
+* [Using rdf_crawler.py](Using-rdf_crawler.py)
 * [Python libraries and versions in current functional environments](Python-libraries-and-versions-in-current-functional-environments)
 * [Importing Project Data](Importing-Project-Data)
 * [Installing a DM Instance](Installing-a-DM-Instance)
